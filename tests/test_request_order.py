@@ -1717,7 +1717,7 @@ class _Ring:
         self.prepare_calls = []
 
     def prepare_step(self, total_bytes, n_hooks, reserve=True):
-        self.prepare_calls.append((total_bytes, n_hooks))
+        self.prepare_calls.append((total_bytes, n_hooks, reserve))
         return self.result
 
 
@@ -1815,7 +1815,7 @@ def test_actual_commit_reserves_and_pushes_real_order_once():
     )
 
     assert adaptor._step_state.phase is VLLMStepPhase.COMMITTED
-    assert adaptor.ring_engine.prepare_calls == [(80, 1)]
+    assert adaptor.ring_engine.prepare_calls == [(80, 1, True)]
     assert adaptor.transport.contexts[0]["req_ids"] == ["B", "A"]
     assert adaptor.transport.metas[0]["q_len"] == 8
     assert adaptor.transport.metas[0]["actual_q_len"] == 5
